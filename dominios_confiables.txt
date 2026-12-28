@@ -1,0 +1,13 @@
+# Dominios de remitentes de confianza (uno por línea). Edita esta lista a tu gusto.
+# Solo cuentan si el correo además pasa la autenticación (DMARC, o DKIM y SPF).
+amazonaws.com
+aws.com
+signup.aws
+signin.aws
+amazon.com
+google.com
+netacad.com
+instructure.com
+credly.com
+credicorpperu.com
+autonoma.edu.pe

@@ -1,0 +1,9 @@
+config.json
+google_client.json
+estado_vigilancia.json
+alertas_pendientes.json
+cuarentena/
+reportes/
+__pycache__/
+dist/
+build/

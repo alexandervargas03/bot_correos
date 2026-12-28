@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEGIS · Correos detectados</title>
+<style>
+:root{--bg:#050b14;--panel:#0e1c2e;--borde:#1f3652;--texto:#e6f0fa;--tenue:#8ba3bb;--cian:#35e0ff;
+  --verde:#3ef0a4;--ambar:#ffb547;--rojo:#ff4d6a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--texto);font:14px/1.5 "Segoe UI",system-ui,sans-serif;padding:22px}
+.hoja{max-width:980px;margin:0 auto}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:22px}
+header .espacio{flex:1}
+a,.filtros button{color:var(--cian);background:transparent;border:1px solid var(--borde);border-radius:9px;
+  padding:7px 13px;text-decoration:none;font:600 12px "Segoe UI",sans-serif;cursor:pointer}
+.filtros{display:flex;gap:8px;margin-bottom:14px}
+.filtros button.on{background:var(--cian);color:#04121f}
+article{background:var(--panel);border:1px solid var(--borde);border-left:5px solid var(--ambar);border-radius:12px;
+  padding:15px 18px;margin-bottom:12px}
+article.PHISHING{border-left-color:var(--rojo)}
+.cab{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--tenue)}
+.sello{font-weight:700;color:var(--ambar)}
+.PHISHING .sello{color:var(--rojo)}
+h2{font-size:16px;margin:4px 0;overflow-wrap:anywhere}
+.de{color:var(--tenue);overflow-wrap:anywhere}
+ul,ol{padding-left:20px;margin:6px 0}
+summary{cursor:pointer;color:var(--cian);margin-top:6px}
+.botones{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.botones button{border:0;border-radius:9px;padding:9px 15px;font:700 13px "Segoe UI",sans-serif;cursor:pointer;color:#04121f}
+.b-bloq{background:var(--rojo)}.b-cua{background:var(--ambar)}.b-leg{background:var(--verde)}
+.botones button:disabled{background:#1c3047;color:var(--tenue);cursor:default}
+.nota{font-size:12px;color:var(--tenue);margin-top:6px}
+#vacio{color:var(--tenue);padding:40px 0;text-align:center}
+#aviso{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0a201c;border:1px solid var(--verde);
+  border-radius:12px;padding:12px 18px;max-width:90vw;display:none}
+#aviso.mal{background:#2a0f17;border-color:var(--rojo)}
+</style>
+</head>
+<body>
+<div class="hoja">
+  <header>
+    <h1>🛡 Correos detectados</h1>
+    <span id="cuenta" class="de"></span>
+    <span class="espacio"></span>
+    <a href="/index.html">Ver simulación y analizar un .eml</a>
+  </header>
+  <div class="filtros">
+    <button data-f="" class="on">Todos</button>
+    <button data-f="PHISHING">Phishing</button>
+    <button data-f="SOSPECHOSO">Sospechosos</button>
+  </div>
+  <div id="lista"></div>
+  <div id="vacio">No hay correos sospechosos por ahora.</div>
+</div>
+<div id="aviso"></div>
+<script>
+const TOKEN="__TOKEN__";
+const $=id=>document.getElementById(id);
+let correos=[], filtro="", previo="";
+const abiertos=new Set();
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+
+function avisar(texto,mal){const a=$("aviso");a.textContent=texto;a.className=mal?"mal":"";a.style.display="block";
+  clearTimeout(a._t);a._t=setTimeout(()=>a.style.display="none",6000);}
+
+function boton(c,accion,texto,clase,activo,confirmar){
+  const b=el("button",clase,texto);b.disabled=!activo;
+  b.onclick=async()=>{
+    if(confirmar&&!confirm(confirmar))return;
+    b.disabled=true;
+    try{
+      const r=await (await fetch("/api/accion",{method:"POST",headers:{"X-Token":TOKEN},
+        body:JSON.stringify({id:c.id,accion})})).json();
+      avisar(r.texto||r.error,!!r.error);
+    }catch(e){avisar("La aplicación no responde. ¿La cerraste?",true);}
+    previo="";cargar();
+  };
+  return b;
+}
+
+function pintar(){
+  const lista=$("lista");lista.textContent="";
+  const ver=correos.filter(c=>!filtro||c.veredicto===filtro);
+  $("vacio").style.display=ver.length?"none":"block";
+  $("cuenta").textContent=correos.length?correos.length+" en total":"";
+  ver.forEach(c=>{
+    const a=el("article",c.veredicto);
+    const cab=el("div","cab");cab.append(el("span","sello",c.veredicto+" · riesgo "+c.puntaje+"/100"),el("span",null,c.fecha));
+    a.append(cab,el("h2",null,c.asunto||"(sin asunto)"),el("div","de",c.remitente));
+    const ul=el("ul");c.hallazgos.forEach(h=>ul.appendChild(el("li",null,h)));a.appendChild(ul);
+    const d=el("details");d.open=abiertos.has(c.id);
+    d.ontoggle=()=>d.open?abiertos.add(c.id):abiertos.delete(c.id);
+    const ol=el("ol");c.que_hacer.forEach(t=>ol.appendChild(el("li",null,t)));
+    d.append(el("summary",null,"Qué hacer"),ol);a.appendChild(d);
+    const bs=el("div","botones");
+    bs.append(
+      boton(c,"bloquear",c.bloqueado?"Dominio bloqueado":"Bloquear dominio","b-bloq",
+        !c.bloqueado&&!c.motivo_no_bloqueo,"¿Bloquear "+c.dominio+"? Sus próximos correos saldrán como phishing."),
+      boton(c,"cuarentena",c.movido?"En cuarentena":"Mandar a cuarentena","b-cua",c.se_puede_mover),
+      boton(c,"legitimo",c.confiable?"Dominio de confianza":"Es legítimo","b-leg",!c.confiable,
+        "¿Confiar en "+c.dominio+"? Si estaba bloqueado, se desbloquea."));
+    a.appendChild(bs);
+    if(c.motivo_no_bloqueo&&!c.bloqueado)a.appendChild(el("div","nota","El dominio no se puede bloquear: "+c.motivo_no_bloqueo+"."));
+    lista.appendChild(a);
+  });
+}
+
+async function cargar(){
+  try{
+    const texto=await (await fetch("/api/reales")).text();
+    if(texto!==previo){previo=texto;correos=JSON.parse(texto).correos;pintar();}
+  }catch(e){}
+}
+document.querySelectorAll(".filtros button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".filtros button").forEach(x=>x.classList.toggle("on",x===b));
+  filtro=b.dataset.f;pintar();});
+addEventListener("pagehide",()=>navigator.sendBeacon("/api/cerrado"));
+cargar();setInterval(cargar,3000);
+</script>
+</body>
+</html>

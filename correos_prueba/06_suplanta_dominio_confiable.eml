@@ -1,0 +1,12 @@
+From: "AWS Security" <no-reply@signin.aws>
+To: alexander@example.com
+Subject: ACTION REQUIRED - password disabled, verify immediately
+Date: Fri, 06 Nov 2026 14:00:00 -0500
+Authentication-Results: mx.google.com; dkim=none; spf=fail; dmarc=fail
+Return-Path: <x@mailer-xyz.top>
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<p>Your password was disabled. Verify immediately your password and card.</p>
+<p><a href="http://45.10.20.30/login">https://signin.aws/verify</a></p>
+</body></html>

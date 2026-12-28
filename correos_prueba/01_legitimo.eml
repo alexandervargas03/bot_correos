@@ -1,0 +1,10 @@
+From: "Secretaría Académica" <secretaria@uap.edu.pe>
+To: alexander@example.com
+Subject: Horario de exposiciones de Expotec
+Date: Fri, 06 Nov 2026 09:00:00 -0500
+Authentication-Results: mx.example.com; spf=pass; dkim=pass; dmarc=pass
+Return-Path: <secretaria@uap.edu.pe>
+Content-Type: text/plain; charset=utf-8
+
+Hola, te compartimos el horario de la Expotec. Revisa la información en el aula virtual.
+Saludos.

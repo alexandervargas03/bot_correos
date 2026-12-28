@@ -1,0 +1,14 @@
+From: "BCP Seguridad www.bcp.com.pe" <alerta@bcp-seguridad-peru.xyz>
+To: alexander@example.com
+Subject: URGENTE: su cuenta será bloqueada en 24 horas
+Date: Fri, 06 Nov 2026 10:15:00 -0500
+Authentication-Results: mx.example.com; spf=fail; dkim=none; dmarc=fail
+Reply-To: soporte@correo-gratis.top
+Return-Path: <bounce@mailer-xyz.top>
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<p>Estimado cliente, su cuenta ha sido suspendida. Verifique inmediatamente su clave y tarjeta.</p>
+<p><a href="http://192.168.45.10/login.php">www.bcp.com.pe/ingresar</a></p>
+<p>Enlace alterno: http://bit.ly/3xYz123</p>
+</body></html>

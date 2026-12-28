@@ -1,0 +1,2 @@
+# Dominios bloqueados (uno por línea). Los correos de estos dominios se marcan como PHISHING.
+# Se llena solo al pulsar «Bloquear dominio» en las alertas de Telegram.

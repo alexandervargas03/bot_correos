@@ -1,0 +1,7 @@
+{
+  "proveedor": "gmail",
+  "fuente": "carpeta",
+  "alertas_telegram": true,
+  "respuesta_automatica": true,
+  "monitoreo_automatico": true
+}

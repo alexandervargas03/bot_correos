@@ -1,0 +1,12 @@
+From: "Amazon Web Services" <no-reply@signup.aws>
+To: alexander@example.com
+Subject: Verifique la dirección de correo electrónico
+Date: Fri, 06 Nov 2026 13:00:00 -0500
+Authentication-Results: mx.google.com; dkim=pass header.i=@signup.aws; spf=pass; dmarc=pass
+Return-Path: <bounces@bounces.signup.aws>
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<p>Verifique su correo para crear la contraseña y registrar su tarjeta.</p>
+<p><a href="https://abc123.r.us-east-1.awstrack.me/x">aws.amazon.com</a></p>
+</body></html>

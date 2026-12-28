@@ -1,0 +1,20 @@
+From: Facturación <facturas@proveedor-servicios.com>
+To: alexander@example.com
+Subject: Factura pendiente - revisar adjunto
+Date: Fri, 06 Nov 2026 11:30:00 -0500
+Authentication-Results: mx.example.com; spf=softfail; dkim=pass; dmarc=none
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="LIMITE"
+
+--LIMITE
+Content-Type: text/plain; charset=utf-8
+
+Adjuntamos su factura. Por favor ábrala hoy.
+
+--LIMITE
+Content-Type: application/octet-stream; name="factura_noviembre.pdf.exe"
+Content-Disposition: attachment; filename="factura_noviembre.pdf.exe"
+Content-Transfer-Encoding: base64
+
+TVqQAAMAAAAEAAAA
+--LIMITE--

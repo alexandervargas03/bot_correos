@@ -1,0 +1,8 @@
+From: "Soporte Microsoft" <no-reply@micros0ft-support.com>
+To: alexander@example.com
+Subject: Verifica tu cuenta
+Date: Fri, 06 Nov 2026 12:00:00 -0500
+Authentication-Results: mx.example.com; spf=pass; dkim=pass; dmarc=pass
+Content-Type: text/plain; charset=utf-8
+
+Hola, por favor verifica tu cuenta. Inicia sesión desde el portal oficial.
